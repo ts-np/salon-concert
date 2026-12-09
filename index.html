@@ -1022,7 +1022,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
       <div class="apply-success-icon">✅</div>
       <h3>申し込みを受け付けました</h3>
       <p>主催者よりご連絡をお待ちください。</p>
-      <div id="af-official-next" hidden><p>演奏会の連絡を受け取るため、友だち追加後に「演奏会名」と「申込時のお名前」をトークでお送りください。</p><a class="apply-line-btn" href="https://lin.ee/ur7P23U" target="_blank" rel="noopener noreferrer">公式LINEを友だち追加</a></div>
+      <div id="af-official-next" hidden><p>演奏会のご案内は、公式LINEからもご確認いただけます。よろしければ友だち追加をお願いいたします。</p><a class="apply-line-btn" href="https://lin.ee/ur7P23U" target="_blank" rel="noopener noreferrer">公式LINEを友だち追加</a></div>
       <div id="apply-mailto-wrap" style="margin-top:1.2rem"></div>
     </div>
   </div>
@@ -5957,7 +5957,7 @@ const OFFICIAL_LINE_URL='https://lin.ee/ur7P23U';
 function contactGuide(method){
   if(method==='email')return '演奏会のご案内は、お申し込み時のメールアドレスにお送りします。';
   if(method==='line')return '演奏会のご案内は、ご希望の個別LINEでお送りします。';
-  if(method==='line_official'||method==='line_open')return '今後の演奏会の連絡には公式LINEを使用します。'+OFFICIAL_LINE_URL+' から友だち追加し、トークで「演奏会名」と「申込時のお名前」をお送りください。';
+  if(method==='line_official'||method==='line_open')return '■ 公式LINEのご案内\n演奏会のご案内は、公式LINEからもご確認いただけます。よろしければ友だち追加をお願いいたします。\n'+OFFICIAL_LINE_URL;
   return '連絡方法についてご希望がありましたら、主催者までお知らせください。';
 }
 const DEFAULT_MAIL_TEMPLATES = [
