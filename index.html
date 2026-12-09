@@ -2283,13 +2283,14 @@ function doLogin(){
 
     // Try concert-level code
     const concert = concerts.find(c=>c.id===cid);
+    if(!concert){alert('演奏会が見つかりません。ログインURLをご確認ください。');return;}
     if(concert && concert.code && concert.code.toLowerCase()===code.toLowerCase()){
       currentUser = {role:'performer', concertId: cid, name: concert.name+'（参加者）', entryIds:[]};
     } else {
       // Try entry-level code — also match via group member codes
       const inputCode = code.toLowerCase();
       const matched = entries.filter(e=>{
-        if(!e.concertId) return false;
+        if(e.concertId!==cid) return false;
         // 直接コード一致（ソロ or グループ全体コード）
         if(e.performerCode && e.performerCode.split(',').map(c=>c.trim().toLowerCase()).includes(inputCode)) return true;
         // グループメンバーの個人コード一致
@@ -2322,7 +2323,7 @@ function doLogin(){
           alert('コードが見つかりません。主催者にお問い合わせください。'); return;
         }
       } else {
-      const primary = matched.find(e=>e.concertId===cid) || matched[0];
+      const primary = matched[0];
       // 表示名：メンバーコードでマッチした場合はそのメンバー名を優先
       let displayName = primary.type==='group' ? primary.groupName : primary.name;
       if(primary.type==='group' && primary.members){
@@ -2336,7 +2337,7 @@ function doLogin(){
         role: matchedAcc ? 'both' : 'performer',
         entryId: primary.id,
         entryIds: matched.map(e=>e.id),
-        concertId: primary.concertId,
+        concertId: cid,
         accompanistId: matchedAcc?.id,
         name: displayName
       };
@@ -2582,7 +2583,9 @@ function buildNav(){
     nav.className = 'performer-nav';
     nav.innerHTML = `
       <button class="active" onclick="showPage('my-concert-info',this)">演奏会</button>
-      <button onclick="showPage('acc-view',this)">担当出演者</button>`;
+      <button onclick="showPage('acc-view',this)">担当出演者</button>
+      <button onclick="showPage('my-program',this)">プログラム</button>
+      <button onclick="showPage('my-schedule',this)">スケジュール</button>`;
   } else if(currentUser.role === 'both'){
     nav.className = 'performer-nav';
     nav.innerHTML = `
@@ -5538,7 +5541,7 @@ function renderMyProfile(){
     el.innerHTML='<div class="empty"><p>出演者情報の編集はエントリーコードでログインした場合のみ利用できます</p></div>';
     return;
   }
-  const myEntries=myIds.map(id=>entries.find(e=>e.id===id)).filter(Boolean);
+  const myEntries=myIds.map(id=>entries.find(e=>e.id===id&&e.concertId===currentUser.concertId)).filter(Boolean);
   if(!myEntries.length){el.innerHTML='<div class="empty"><p>データが見つかりません</p></div>';return;}
 
   const statusLabel={pending:'未確認',confirmed:'参加確定',absent:'欠席'};
