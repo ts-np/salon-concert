@@ -7293,7 +7293,7 @@ function confirmationParams(a){
 }
 function confirmationSubject(p){return `【${p.concert_name}】参加確定・ログインのご案内`;}
 function confirmationBody(p){
-  return `${p.name} 様\n\n${p.concert_name}へのお申し込みを承認し、参加が確定しました。\n\n■ 演奏会情報\n日時：${p.concert_date}\n会場：${p.concert_venue}\nアクセス：${p.concert_venue_url}\n\n■ 出演者専用ページ\nログイン先：${p.access_url}\nパスコード：${p.login_code}\n\n「出演者」を選び、上記のパスコードでログインしてください。演奏曲目・演奏時間・プロフィールをご確認・更新ください。\nパスコードはご本人（グループの場合は代表者）で大切に保管してください。\n\n${p.contact_guide}\n\n荘所 智子\nEmail: tomoko.shojo@gmail.com`;
+  return `${p.name} 様\n\n${p.concert_name}へのお申し込みを承認し、参加が確定しました。\n\n■ 演奏会情報\n日時：${p.concert_date}\n会場：${p.concert_venue}\nアクセス：${p.concert_venue_url}\n\n■ 出演者専用ページ\nログイン先：${p.access_url}\nパスコード：${p.login_code}\n\n「出演者」を選び、上記のパスコードでログインしてください。演奏曲目・演奏時間・プロフィールをご確認・更新ください。\n\n荘所 智子\nEmail: tomoko.shojo@gmail.com`;
 }
 function confirmationMailControls(a){
   const m=a.confirmationMail||{};
